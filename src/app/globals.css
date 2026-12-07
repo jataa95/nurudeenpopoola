@@ -499,11 +499,6 @@ span.reveal {
 .collage > div {
   position: relative;
   overflow: hidden;
-  filter: grayscale(1);
-  transition: filter 0.8s var(--ease);
-}
-.collage > div:hover {
-  filter: grayscale(0);
 }
 .collage__big {
   grid-row: span 2;
@@ -766,11 +761,9 @@ span.reveal {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1);
-  transition: filter 0.6s var(--ease), transform 1s var(--ease);
+  transition: filter 0.8s var(--ease), transform 1s var(--ease);
 }
 .reel:hover .reel__media video {
-  filter: none;
   transform: scale(1.04);
 }
 
@@ -794,7 +787,6 @@ span.reveal {
 .cta__img--l {
   left: var(--gutter);
   bottom: 6%;
-  filter: grayscale(1);
 }
 .cta__img--r {
   right: var(--gutter);
@@ -837,7 +829,6 @@ span.reveal {
   width: 50%;
   height: clamp(60px, 7vw, 110px);
   transform: translateY(-50%);
-  filter: grayscale(1);
   overflow: hidden;
 }
 .footer__grid {
@@ -1178,11 +1169,6 @@ main:has(.next) + .footer .footer__band {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  filter: grayscale(1);
-  transition: filter 0.8s var(--ease);
-}
-.strip3__item:hover {
-  filter: none;
 }
 .press {
   padding-block: clamp(70px, 7vw, 110px);
@@ -1212,13 +1198,6 @@ main:has(.next) + .footer .footer__band {
   grid-template-columns: 0.8fr 1.2fr;
   gap: clamp(30px, 6vw, 100px);
   align-items: start;
-}
-.contact__img {
-  filter: grayscale(1);
-  transition: filter 0.8s var(--ease);
-}
-.contact__img:hover {
-  filter: none;
 }
 .contact__img img {
   width: 100%;
@@ -1434,4 +1413,19 @@ main:has(.next) + .footer .footer__band {
     text-align: left;
     margin-left: 0;
   }
+}
+
+/* Every image and video is grey until hovered: on the media itself, its
+   wrapper, or the link/card/figure that holds it. */
+img,
+video {
+  filter: grayscale(1);
+  transition: filter 0.8s var(--ease);
+}
+:hover > img,
+:hover > video,
+a:hover :is(img, video),
+figure:hover :is(img, video),
+.reel:hover video {
+  filter: none;
 }
