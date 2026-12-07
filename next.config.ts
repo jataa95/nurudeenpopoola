@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: { qualities: [75, 85] },
+  // Serve images from /public as-is instead of through the Vercel image optimiser.
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

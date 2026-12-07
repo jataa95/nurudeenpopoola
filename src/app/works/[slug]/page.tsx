@@ -50,7 +50,7 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
 
       <div className="container work__main">
         <Reveal className="work__img">
-          <Image src={w.image.src} alt={w.image.alt} width={w.image.w} height={w.image.h} priority quality={85} sizes="(max-width: 900px) 100vw, 58vw" />
+          <Image src={w.image.src} alt={w.image.alt} width={w.image.w} height={w.image.h} priority sizes="(max-width: 900px) 100vw, 58vw" />
         </Reveal>
         <aside className="work__side">
           <dl className="specs">
